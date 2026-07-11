@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package common.v1;
+
+// 本文件故意不写 go_package。
+// Go import path / 包名在生成时通过 M 选项外部注入：
+//   --go_opt=Mcommon/v1/types.proto="github.com/chaleaoch/hellogrpc/gen/common/v1;commonv1"
+//
+// helloworld 的 proto 会 import 本文件；生成 greeter.pb.go 时仍会写出：
+//   import ... "github.com/chaleaoch/hellogrpc/gen/common/v1"
+// 说明 import path 既可以来自 go_package，也可以来自 M 映射。
+message User {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+message Timestamp {
+  // Unix 秒级时间戳
+  int64 seconds = 1;
+  // 纳秒部分
+  int32 nanos = 2;
+}

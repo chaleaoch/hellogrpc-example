@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package helloworld.v1;
+
+option go_package = "github.com/chaleaoch2/hellogrpc/gen/helloworld/v1;helloworldv1";
+
+// 跨文件引用 common.v1。
+// types.proto 本身没有 go_package；其 Go import path 由生成命令的 M 选项提供。
+// 生成 greeter.pb.go 时仍会写出：
+//   import commonv1 "github.com/chaleaoch/hellogrpc/gen/common/v1"
+import "common/v1/types.proto";
+
+message HelloRequest {
+  // 引用另一个 proto 文件中的类型
+  common.v1.User user = 1;
+  string message = 2;
+}
+
+message HelloReply {
+  string message = 1;
+  common.v1.User user = 2;
+  common.v1.Timestamp replied_at = 3;
+}
+
+service Greeter {
+  // 一元 RPC：根据 User 打招呼
+  rpc SayHello(HelloRequest) returns (HelloReply);
+
+  // 服务端流：连续返回多次问候
+  rpc SayHelloStream(HelloRequest) returns (stream HelloReply);
+}
